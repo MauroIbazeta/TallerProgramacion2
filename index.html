@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8" />
+    <title>Validación de estudiantes</title>
+    <script>
+        function validarMaterias() {
+            const mat = parseInt(document.getElementById('matematicas').value);
+            const len = parseInt(document.getElementById('lengua').value);
+            let resultado = '';
+            if (mat > len) {
+                resultado = 'Matemáticas tiene más estudiantes.';
+            } else if (len > mat) {
+                resultado = 'Lengua tiene más estudiantes.';
+            } else {
+                resultado = 'Ambas materias tienen la misma cantidad de estudiantes.';
+            }
+            document.getElementById('resultado').textContent = resultado;
+        }
+    </script>
+</head>
+<body>
+    <label for="matematicas">Cantidad de estudiantes en Matemáticas:</label>
+    <input type="number" id="matematicas" min="0" max="100" /><br><br>
+    <label for="lengua">Cantidad de estudiantes en Lengua:</label>
+    <input type="number" id="lengua" min="0" max="100" /><br><br>
+    <button onclick="validarMaterias()">Validar</button>
+    <p id="resultado"></p>
+</body>
+</html>

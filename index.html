@@ -8,7 +8,15 @@
             const mat = parseInt(document.getElementById('matematicas').value);
             const len = parseInt(document.getElementById('lengua').value);
             let resultado = '';
-            if (mat > len) {
+            // Validaciones de segundo nivel
+            if (
+                isNaN(mat) || isNaN(len) ||
+                mat < 0 || len < 0 ||
+                mat > 100 || len > 100 ||
+                !Number.isInteger(mat) || !Number.isInteger(len)
+            ) {
+                resultado = 'Por favor ingresa valores enteros entre 0 y 100 para ambas materias.';
+            } else if (mat > len) {
                 resultado = 'Matemáticas tiene más estudiantes.';
             } else if (len > mat) {
                 resultado = 'Lengua tiene más estudiantes.';
